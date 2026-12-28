@@ -15,7 +15,7 @@ export const getUserByEmail = async (email: string) => {
 export const createUser = async (payLoad: any) => {
   const existingUser = await userRepository.findUserByEmail(payLoad.email);
   if (existingUser) {
-    return { ok: false, message: "User with this email already exists." };
+    return { ok: false, error: "User with this email already exists." };
   }
   const user = await userRepository.createUser(payLoad);
   return { ok: true, data: user };
