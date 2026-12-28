@@ -1,7 +1,7 @@
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import express, { type Request, type Response } from "express";
-import { userRoutes } from "./user.routes";
+import { userRoutes } from "./modules/user/user.routes";
 
 export const app = express();
 
