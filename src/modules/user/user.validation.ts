@@ -16,4 +16,11 @@ export const createUserSchema = z.object({
     .toLowerCase(),
 });
 
+export const updateUserSchema = createUserSchema
+  .exactPartial()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided for update",
+  });
+
 export type CreateUserInputType = z.infer<typeof createUserSchema>;
+export type UpdateUserInputType = z.infer<typeof updateUserSchema>;
